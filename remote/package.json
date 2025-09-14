@@ -1,0 +1,50 @@
+{
+  "name": "redom-remote",
+  "version": "0.1.0",
+  "description": "Enable remote browsing by reconstructing the DOM to render the pages.",
+  "main": "./out/main/index.js",
+  "author": "Mitusuki Sato",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --cache .",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "postinstall": "electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.0",
+    "@electron-toolkit/utils": "^3.0.0",
+    "css-tree": "^3.1.0",
+    "faye-websocket": "^0.11.4",
+    "iconv-lite": "^0.7.0",
+    "loglevel": "^1.9.2",
+    "model": "file:../model"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config": "^1.0.2",
+    "@electron-toolkit/eslint-config-ts": "^1.0.1",
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@rushstack/eslint-patch": "^1.7.1",
+    "@types/css-tree": "^2.3.10",
+    "@types/lodash": "^4.14.221",
+    "@types/long": "^4.0.0",
+    "@types/node": "^18.19.9",
+    "@types/urlencode": "2.0.0",
+    "electron": "^33.4.6",
+    "electron-builder": "^24.9.1",
+    "electron-vite": "^2.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12",
+    "vite-plugin-static-copy": "^3.1.4",
+    "yargs": "^17.0.1"
+  }
+}

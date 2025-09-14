@@ -1,0 +1,27 @@
+{
+    "compilerOptions": {
+        "incremental": true,
+        "target": "ES2019",
+        "module": "ESNext",
+        "moduleResolution": "node",
+        "types":["vite/client","node"],
+        "skipLibCheck": true,
+        "lib": ["ES2015", "ES2016","ES2017","ES2018","ESNext","DOM"],
+        "allowJs": true,
+        "checkJs": false,
+        "sourceMap": false,
+        "tsBuildInfoFile": ".tsbuildinfo",
+        "removeComments": true,
+        "strict": true,
+        "baseUrl": "./src",
+        "paths": {
+            "main/*": ["main/*"],
+            "model": ["../model"],
+        },
+        "allowSyntheticDefaultImports": true,
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+    },
+    "exclude": ["node_modules"],
+    "include": ["src/**/*.ts"]
+}

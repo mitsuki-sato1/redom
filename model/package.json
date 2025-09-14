@@ -1,0 +1,24 @@
+{
+  "name": "model",
+  "version": "0.1.0",
+  "description": "redom model",
+  "type": "module",
+  "exports": {
+    ".": "./build/*.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "rm -rf ./build/** && npm run build"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "typescript": "^4.9.5"
+  },
+  "files": [
+    "build/index.js",
+    "build/index.d.ts",
+    "build/ConfigModel.js",
+    "build/*.js"
+  ]
+}
